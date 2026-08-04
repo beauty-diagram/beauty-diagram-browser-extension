@@ -32,7 +32,7 @@ export interface ApiRenderAdapterDeps {
 /** v1 render path. When shareMode is true and mintShare resolves a token, uses the
  *  watermark-free /v1/share/<token>.svg URL. Otherwise falls back to anonymous
  *  /v1/beautify.svg. Returns null when the caller should leave the host's native
- *  render in place (over 5KB, or render failure). */
+ *  render in place (over the anonymous size cap, or render failure). */
 export class ApiRenderAdapter implements RenderAdapter {
   constructor(private deps: ApiRenderAdapterDeps) {}
 

@@ -15,7 +15,7 @@ describe('ApiRenderAdapter — anonymous path', () => {
     expect((r as any).url).toContain('&onfail=status')
   })
 
-  it('returns null when source exceeds the 5KB anonymous cap', async () => {
+  it('returns null when source exceeds the anonymous size cap', async () => {
     const a = new ApiRenderAdapter({ apiBase: 'https://api.beauty-diagram.com', fetchViaBackground: vi.fn() })
     const big = 'graph TD;\n' + 'A-->B\n'.repeat(2000)
     expect(await a.render({ source: big, sourceFormat: 'mermaid', theme: 'classic' })).toBeNull()

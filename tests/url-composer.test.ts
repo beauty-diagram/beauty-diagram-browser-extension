@@ -60,8 +60,8 @@ describe('composeUrl', () => {
     expect(r).toEqual({ kind: 'needs-share', reason: 'share-mode' })
   })
 
-  it('flags needs-share when anonymous source exceeds 5KB (over-size-cap)', () => {
-    const big = 'A --> B\n'.repeat(700) // ~5.6 KB
+  it('flags needs-share when anonymous source exceeds the cap (over-size-cap)', () => {
+    const big = 'A --> B\n'.repeat(1400) // ~11.2 KB, over the 10 KB cap
     const r = composeUrl({
       source: big,
       theme: 'modern',
@@ -72,8 +72,9 @@ describe('composeUrl', () => {
   })
 
   it('uses UTF-8 byte length, not char length, for size check', () => {
-    // 1800 CJK chars = 5400 UTF-8 bytes (3 bytes each), > 5 * 1024 = 5120 byte cap
-    const cjk = '中'.repeat(1800)
+    // 3500 CJK chars = 10500 UTF-8 bytes (3 bytes each), over the 10000 byte cap
+    // while `.length` stays well under it — a naive char check would pass this.
+    const cjk = '中'.repeat(3500)
     const r = composeUrl({
       source: cjk,
       theme: 'modern',
